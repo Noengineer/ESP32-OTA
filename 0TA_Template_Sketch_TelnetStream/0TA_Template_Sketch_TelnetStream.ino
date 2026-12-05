@@ -2,7 +2,7 @@
                     // Has to be done before including "OTA.h"
 
 #include "OTA.h"
-#include <credentials.h>
+#include "credentials.h"
 
 uint32_t entry;
 
@@ -17,7 +17,7 @@ void setup() {
 
 void loop() {
   entry = micros();
-#ifdef defined(ESP32_RTOS) && defined(ESP32)
+#if defined(ESP32_RTOS) && defined(ESP32)
 #else // If you do not use FreeRTOS, you have to regulary call the handle method.
   ArduinoOTA.handle();
 #endif

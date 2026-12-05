@@ -1,3 +1,5 @@
+#pragma once
+#include "credentials.h"
 #ifdef ESP32
 #include <WiFi.h>
 #include <ESPmDNS.h>
@@ -20,8 +22,13 @@ void ota_handle( void * parameter ) {
 #endif
 
 void setupOTA(const char* nameprefix, const char* ssid, const char* password) {
+  if(!ssid || !password || !ssid[0] || strlen(myOTAPASSWORD)<12){
+    Serial.println("OTA disabled: configure local WiFi and a separate OTA password.");
+    return;
+  }
+  ArduinoOTA.setPassword(myOTAPASSWORD);
   // Configure the hostname
-  uint16_t maxlen = strlen(nameprefix) + 7;
+  uint16_t maxlen = strlen(nameprefix) + 8;
   char *fullhostname = new char[maxlen];
   uint8_t mac[6];
   WiFi.macAddress(mac);
@@ -44,12 +51,7 @@ void setupOTA(const char* nameprefix, const char* ssid, const char* password) {
   // ArduinoOTA.setPort(3232); // Use 8266 port if you are working in Sloeber IDE, it is fixed there and not adjustable
 
 
-  // No authentication by default
-  // ArduinoOTA.setPassword("admin");
 
-  // Password can be set with it's md5 value as well
-  // MD5(admin) = 21232f297a57a5a743894a0e4a801fc3
-  // ArduinoOTA.setPasswordHash("21232f297a57a5a743894a0e4a801fc3");
 
   ArduinoOTA.onStart([]() {
 	//NOTE: make .detach() here for all functions called by Ticker.h library - not to interrupt transfer process in any way.
@@ -82,7 +84,7 @@ void setupOTA(const char* nameprefix, const char* ssid, const char* password) {
   });
 
   ArduinoOTA.begin();
-  TelnetStream.begin();
+  if(myTELNET_ENABLED)TelnetStream.begin();
 
   Serial.println("OTA Initialized");
   Serial.print("IP address: ");
