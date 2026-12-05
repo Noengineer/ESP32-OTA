@@ -1,27 +1,43 @@
-# ESP32-OTA
+# ESP32-OTA – Firmware-Updates über WLAN
 
-OTA-Beispiele; Fork von SensorsIot/ESP32-OTA.
+## Funktion
 
-Dieses Repository ist ein Fork von [SensorsIot/ESP32-OTA](https://github.com/SensorsIot/ESP32-OTA).
+Zwei Arduino-Vorlagen für WLAN-Updates, basierend auf
+[SensorsIot/ESP32-OTA](https://github.com/SensorsIot/ESP32-OTA).
+Die eigene Anwendungslogik kann in setup() und loop() ergänzt werden.
 
-## Beispiele in diesem Zweig
+| Beispiel | Funktion |
+|---|---|
+| `sketches/ota_basic/ota_basic.ino` | WLAN-Anmeldung und ArduinoOTA |
+| `sketches/ota_telnet/ota_telnet.ino` | Zusätzlich optionale Telnet-Ausgabe von Loop-Status und Laufzeit |
 
-- `sketches/ota_basic/ota_basic.ino`
-- `sketches/ota_telnet/ota_telnet.ino`
+## Hardware
+
+- ESP32-Entwicklungsboard, USB-Datenkabel und WLAN-Zugang.
+- Display, Taster und Sensoren sind für die Beispiele nicht erforderlich.
+- `OTA.h` enthält zusätzlich einen ESP8266-Zweig. Der dokumentierte
+  ESP32-Build verwendet Arduino-Core **2.0.17**.
 
 ## Einrichtung
 
-1. Den gewünschten Sketch unter `sketches/` öffnen. Ordner- und Sketchname passen zusammen.
-2. Benötigte Bibliotheken installieren: ESP32-Arduino-Core 2.0.17 für die vorhandenen ESP-NOW-Callbacks; je nach Sketch TFT_eSPI, Adafruit GFX/SSD1306, LoRa oder TelnetStream.
-3. Vorhandene `device_config.example.h` bzw. `credentials.example.h` neben dem Sketch auf den Namen ohne `.example` kopieren und ausschließlich lokal ausfüllen.
-4. Bei OTA eine separate Passwortphrase mit mindestens zwölf Zeichen setzen. Ohne vollständige lokale Konfiguration bleibt OTA deaktiviert; Telnet-Diagnose ist standardmäßig aus. Eine Null-MAC sendet nicht; leere LoRa-Aktionswörter lösen nichts aus.
-5. Board-Pinbelegung und Funkfrequenz vor dem Aufspielen prüfen.
-
-## Entwicklungszweige
-
-- `master` – Standardzweig
-
-Die Zweige enthalten unterschiedliche Hardware- und Versuchsstände.
+1. Eines der Beispiele öffnen und den zum Board passenden Arduino-Core wählen.
+   WiFi, mDNS und ArduinoOTA bringt der Core mit. Für `ota_telnet` zusätzlich
+   **TelnetStream** einschließlich seiner Bibliotheksabhängigkeiten installieren.
+2. Im gewählten Sketchordner `credentials.example.h` nach `credentials.h`
+   kopieren. `mySSID`, `myPASSWORD` und ein separates `myOTAPASSWORD` mit
+   mindestens zwölf Zeichen setzen. Ohne SSID oder ausreichendes OTA-Passwort
+   startet der Update-Dienst nicht.
+3. Zuerst über USB aufspielen und den seriellen Monitor auf **115200 Baud**
+   stellen. Nach der WLAN-Anmeldung werden Initialisierung und Netzwerkadresse
+   ausgegeben.
+4. Für spätere Updates im selben Netz den Arduino-Netzwerkport
+   `TemplateSketch-<Suffix>` wählen und das OTA-Passwort eingeben.
+5. Im ESP32-Beispiel ist `ESP32_RTOS` aktiviert: Ein eigener Task bedient OTA.
+   Bei deaktiviertem Makro sowie auf ESP8266 muss `ArduinoOTA.handle()` regelmäßig
+   in loop() aufgerufen werden; der Beispielcode berücksichtigt beide Fälle.
+6. Nur beim Telnet-Beispiel: Für Debugausgaben `myTELNET_ENABLED = true` setzen.
+   Telnet ist standardmäßig ausgeschaltet und überträgt unverschlüsselt;
+   entsprechend nur in einem vertrauenswürdigen Netz verwenden.
 
 ## Datenschutz und Änderungen
 
