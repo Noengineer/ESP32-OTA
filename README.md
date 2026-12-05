@@ -2,7 +2,7 @@
 
 OTA-Beispiele; Fork von SensorsIot/ESP32-OTA.
 
-Dieses Repository ist ein Fork von [SensorsIot/ESP32-OTA](https://github.com/SensorsIot/ESP32-OTA). Dessen Herkunft und ursprüngliche Commit-Historie bleiben erhalten.
+Dieses Repository ist ein Fork von [SensorsIot/ESP32-OTA](https://github.com/SensorsIot/ESP32-OTA).
 
 ## Beispiele in diesem Zweig
 
@@ -15,13 +15,13 @@ Dieses Repository ist ein Fork von [SensorsIot/ESP32-OTA](https://github.com/Sen
 2. Benötigte Bibliotheken installieren: ESP32-Arduino-Core 2.0.17 für die vorhandenen ESP-NOW-Callbacks; je nach Sketch TFT_eSPI, Adafruit GFX/SSD1306, LoRa oder TelnetStream.
 3. Vorhandene `device_config.example.h` bzw. `credentials.example.h` neben dem Sketch auf den Namen ohne `.example` kopieren und ausschließlich lokal ausfüllen.
 4. Bei OTA eine separate Passwortphrase mit mindestens zwölf Zeichen setzen. Ohne vollständige lokale Konfiguration bleibt OTA deaktiviert; Telnet-Diagnose ist standardmäßig aus. Eine Null-MAC sendet nicht; leere LoRa-Aktionswörter lösen nichts aus.
-5. Board-Pinbelegung und Funkfrequenz vor dem Aufspielen prüfen. Diese GitHub-Aufräumaktion programmiert kein angeschlossenes Gerät.
+5. Board-Pinbelegung und Funkfrequenz vor dem Aufspielen prüfen.
 
 ## Entwicklungszweige
 
 - `master` – Standardzweig
 
-Die Zweige enthalten unterschiedliche Hardware-/Versuchsstände. Sie werden nicht stillschweigend zusammengelegt oder gelöscht. Die Namen bleiben für bestehende Links erhalten.
+Die Zweige enthalten unterschiedliche Hardware- und Versuchsstände.
 
 ## Datenschutz und Änderungen
 
