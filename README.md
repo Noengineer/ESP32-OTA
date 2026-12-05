@@ -1,20 +1,30 @@
-# ESP32 OTA
+# ESP32-OTA
 
-Material for my YouTube [video](https://www.youtube.com/watch?v=1pwqS_NUG7Q).
+OTA-Beispiele; Fork von SensorsIot/ESP32-OTA.
 
-## Installation
+Dieses Repository ist ein Fork von [SensorsIot/ESP32-OTA](https://github.com/SensorsIot/ESP32-OTA). Dessen Herkunft und ursprüngliche Commit-Historie bleiben erhalten.
 
-In order to use the code provided in this repository you need to provide the credentials of your access point. Or you can comment out the `#include <credentials.h>` and define the ``mySSID`` and ``myPASSWORD`` to the `setupOTA("TemplateSketch", mySSID, myPASSWORD)` function.
+## Beispiele in diesem Zweig
 
-### Provide your credentials
+- `sketches/ota_basic/ota_basic.ino`
+- `sketches/ota_telnet/ota_telnet.ino`
 
-Create a `credentials.h` file (in the sketch folder directly or in the Arduino library folder).
-For Windows, the library folder is located in the same folder as the  sketch (`[...]\Arduino\libraries\Credentials`, `[...]\Arduino`).
+## Einrichtung
 
-The text file `credentials.h` looks like:
+1. Den gewünschten Sketch unter `sketches/` öffnen. Ordner- und Sketchname passen zusammen.
+2. Benötigte Bibliotheken installieren: ESP32-Arduino-Core 2.0.17 für die vorhandenen ESP-NOW-Callbacks; je nach Sketch TFT_eSPI, Adafruit GFX/SSD1306, LoRa oder TelnetStream.
+3. Vorhandene `device_config.example.h` bzw. `credentials.example.h` neben dem Sketch auf den Namen ohne `.example` kopieren und ausschließlich lokal ausfüllen.
+4. Bei OTA eine separate Passwortphrase mit mindestens zwölf Zeichen setzen. Ohne vollständige lokale Konfiguration bleibt OTA deaktiviert; Telnet-Diagnose ist standardmäßig aus. Eine Null-MAC sendet nicht; leere LoRa-Aktionswörter lösen nichts aus.
+5. Board-Pinbelegung und Funkfrequenz vor dem Aufspielen prüfen. Diese GitHub-Aufräumaktion programmiert kein angeschlossenes Gerät.
 
-```c++
-#pragma once
-const char* mySSID = "SSID of your AP";
-const char* myPASSWORD = "Password of your AP";
-```
+## Entwicklungszweige
+
+- `master` – Standardzweig
+
+Die Zweige enthalten unterschiedliche Hardware-/Versuchsstände. Sie werden nicht stillschweigend zusammengelegt oder gelöscht. Die Namen bleiben für bestehende Links erhalten.
+
+## Datenschutz und Änderungen
+
+Persönliche Geräteadressen, alte Zugangsdaten und Fotohintergründe gehören nicht ins Repository. Der TFT-Sender verwendet neutrale Statusanzeigen. Lokale Konfiguration wird durch `.gitignore` ausgeschlossen. Vor einem Commit `python tools/check_privacy.py` ausführen. Die Prüfung deckt häufige Muster ab und ersetzt keine vollständige Sicherheitsprüfung.
+
+Neue Commits trennen Konfigurationsschutz (`fix`), Ordnerstruktur (`refactor`) und Dokumentation (`docs`). Historische Bereinigung ändert Commit-IDs; vorhandene Arbeitskopien erst nach Abstimmung neu klonen oder gezielt umstellen. Private Sicherungen gehören niemals auf GitHub.
